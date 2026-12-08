@@ -1,0 +1,73 @@
+.container {
+   width: min(100% - 2rem, 1200px);
+   margin-inline: auto;
+}
+
+/* Header */
+
+.header__shipping-notice {
+   font-size: 0.65rem;
+   font-weight: 500;
+   text-align: center;
+   text-transform: uppercase;
+   padding-block: 0.4rem;
+   background-color: var(--color-background);
+}
+
+.header__inner {
+   display: flex;
+   align-items: center;
+   padding-block: 0.5rem;
+}
+
+.header__menu-btn {
+   width: 18px;
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   margin-top: 4px;
+   margin-inline-end: 1.25rem;
+}
+
+.header__menu-btn span {
+   height: 2px;
+   background-color: #000;
+}
+
+.header__logo {
+   font-family: var(--font-heading);
+   font-size: clamp(1.25rem, 2vw, 1.75rem);
+   text-transform: uppercase;
+}
+
+.header__actions {
+   margin-inline-start: auto;
+}
+
+.header__basket-btn {
+   position: relative;
+}
+
+.header__basket-count {
+   position: absolute;
+   inset-block-start: -4px;
+   inset-inline-end: -4px;
+   display: grid;
+   place-items: center;
+   min-width: 16px;
+   min-height: 16px;
+   padding-inline: 4px;
+   border-radius: 999px;
+   background-color: var(--color-primary);
+   color: white;
+   font-size: 0.75rem;
+   font-weight: 600;
+}
+
+
+
+/* Hero */
+
+.hero {
+   background-color: var(--color-background);
+}
