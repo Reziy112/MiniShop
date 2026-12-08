@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="css/normalize.css">
+   <link rel="stylesheet" href="css/fonts.css">
+   <link rel="stylesheet" href="css/base.css">
+   <link rel="stylesheet" href="css/style.css">
+   <title>Mini Shop</title>
+</head>
+
+<body>
+
+   <p class="header__shipping-notice">
+      Бесплатная доставка при заказе от 150 $
+   </p>
+
+   <header class="header">
+      <div class="container">
+
+         <div class="header__inner">
+
+            <button class="header__menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+               <span></span>
+               <span></span>
+               <span></span>
+            </button>
+
+            <a href="/" class="logo header__logo">Mini Shop</a>
+
+            <!-- ========== Sidebar ========== -->
+            <!-- <dialog class="sidebar" id="sidebar" aria-labelledby="sidebar-title">
+
+               <h2 class="sidebar__logo" id="sidebar-title">Mini Shop</h2>
+               <button class="sidebar__close-btn" type="button" aria-label="Закрыть меню"></button>
+
+               <nav class="sidebar__nav" aria-label="Основная навигация">
+                  <ul class="sidebar__list">
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">Главная</a>
+                     </li>
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">Одежда</a>
+                     </li>
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">Электроника и гаджеты</a>
+                     </li>
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">Ювелирные изделия</a>
+                     </li>
+                  </ul>
+
+                  <ul class="sidebar__list sidebar__about-list">
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">О магазине</a>
+                     </li>
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">Блог</a>
+                     </li>
+                     <li class="sidebar__item">
+                        <a href="#" class="sidebar__link">Помощь</a>
+                     </li>
+                  </ul>
+
+                  <ul class="sidebar__list sidebar__info-list">
+                     <li class="sidebar__item">
+                        <h3 class="sidebar__info-title">Бесплатная доставка</h3>
+                        <p class="sidebar__info-text">При заказе от 150$</p>
+                     </li>
+                     <li class="sidebar__item">
+                        <h3 class="sidebar__info-title">Возврат товара</h3>
+                        <p class="sidebar__info-text">В течение 14 дней</p>
+                     </li>
+                     <li class="sidebar__item">
+                        <h3 class="sidebar__info-title">Безопасная оплата</h3>
+                        <p class="sidebar__info-text">100% защита данных</p>
+                     </li>
+                  </ul>
+               </nav>
+            </dialog> -->
+
+
+            <!-- ========== Блок Action ========== -->
+            <div class="header__actions">
+               <button class="header__search-btn" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="search-form">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+                     <circle cx="10.8" cy="10.8" r="7.2" stroke="#222222" stroke-width="1.7" />
+                     <path d="M16.1 16.1 21 21" stroke="#222222" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+               </button>
+
+               <button class="header__profile-btn" type="button" aria-label="Открыть профиль">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+                     <circle cx="12" cy="6.8" r="4.1" stroke="#222222" stroke-width="1.7" />
+                     <path d="M3.8 20v-1.4c0-3.6 3.7-6.3 8.2-6.3s8.2 2.7 8.2 6.3V20H3.8Z" stroke="#222222" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+               </button>
+
+               <button class="header__basket-btn" type="button" aria-label="Открыть корзину" aria-expanded="false" aria-controls="basket">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 26" width="31" height="26" fill="none">
+                     <g stroke="#222222" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.5 4.5h2.1c.8 0 1.4.5 1.6 1.3l2.2 12.1h13.2c.9 0 1.6-.5 1.9-1.4l2.1-7.1H7.8" />
+                        <path d="M9.1 12.2h15.8" />
+                        <path d="M9.4 18.1l-.5 2.2c-.2.8.4 1.4 1.2 1.4h13.1" />
+                        <circle cx="11.1" cy="23" r="1.65" />
+                        <circle cx="22.2" cy="23" r="1.65" />
+                     </g>
+                  </svg>
+                  <span class="header__basket-count">0</span>
+               </button>
+               <!-- 1. aria-label — задаёт элементу понятное название для скринридеров (программ чтения с экрана).
+                  aria-label="Открыть меню" — скринридер озвучит назначение кнопки.
+      
+                  2. aria-expanded — сообщает, раскрыт или скрыт элемент.
+                  - true — элемент раскрыт.
+                  - false — элемент скрыт.
+                  Например, меню открыто или закрыто.
+      
+                  3. aria-controls — указывает, каким элементом управляет кнопка.
+                  aria-controls="sidebar" — кнопка управляет элементом с id="sidebar".
+      
+                  - aria-label — что это за кнопка?
+                  - aria-expanded — открыт ли управляемый элемент?
+                  - aria-controls — каким элементом управляет кнопка? -->
+               <!-- <form class="search-form" id="search-form" action="" method="get">
+                  <label for="search-input">Поиск товара</label>
+                  <input class="search-input" id="search-input" name="search" placeholder="Введите название товара" type="search">
+                  <button class="search-input-btn" type="submit" aria-label="Начать поиск"></button>
+               </form> -->
+            </div>
+
+
+            <!-- ========== Basket ========== -->
+            <dialog class="basket" id="basket" aria-labelledby="basket-title">
+               <!-- Шапка корзины -->
+               <header class="basket__header">
+                  <h2 class="basket__title" id="basket-title">
+                     Корзина
+                     <span class="basket__count"></span>
+                  </h2>
+                  <button class="basket__close-btn" type="button" aria-label="Закрыть корзину" data-action="close"></button>
+               </header>
+
+               <!-- Содержимое корзины -->
+               <div class="basket__body">
+
+                  <!-- Здесь JavaScript будет
+                                создавать список товаров -->
+                  <ul class="basket__list">
+                     <!-- <li class="basket-item">
+                        <div class="basket-item__photo">
+                           <img src="" alt="" class="basket-item__img">
+                        </div>
+
+                        <div class="basket-item__info">
+                           <div class="basket-item__info-header">
+                              <h3 class="basket-item__title"></h3>
+
+                              <button class="basket-item__remove" type="button" data-action="delete" aria-label="Удалить товар"></button>
+                           </div>
+
+                           <p class="basket-item__price"></p>
+
+                           <div class="basket-item__control">
+
+                              <div class="quantity-controls">
+
+                                 <button class="quantity-controls__button quantity-controls__button--minus" type="button" aria-label="Уменьшить количество товара" data-action="minus">
+                                    −
+                                 </button>
+
+                                 <span class="quantity-controls__count"></span>
+
+                                 <button class="quantity-controls__button quantity-controls__button--plus" type="button" aria-label="Увеличить количество товара" data-action="plus">
+                                    +
+                                 </button>
+
+                              </div>
+
+                           </div>
+
+                        </div>
+                     </li> -->
+                  </ul>
+
+               </div>
+
+               <!-- Итоговая информация -->
+               <div class="basket__total">
+                  <dl class="basket-total__products">
+                     <dt class="basket-total__products-label">
+                        Товары
+                        <span class="basket-total__products-count"></span>
+                     </dt>
+                     <dd class="basket-total__products-price"></dd>
+                  </dl>
+
+                  <dl class="basket-total__delivery">
+                     <dt class="basket-total__delivery-label">Доставка</dt>
+                     <dd class="basket-total__delivery-value">Бесплатно</dd>
+                  </dl>
+
+               </div>
+
+               <!-- Раздел с оформлением -->
+               <div class="basket__footer">
+                  <div class="basket__footer-total">
+                     <p class="basket__footer-total-label">Итого</p>
+                     <p class="basket__footer-total-price"></p>
+                  </div>
+
+                  <a href="#" class="basket__footer-checkout-btn">Оформить заказ</a>
+                  <button class="basket__footer-continue-btn" type="button" data-action="close">
+                     Продолжить покупки
+                  </button>
+
+               </div>
+
+               <div class="basket__benefits">
+                  <ul class="sidebar__list sidebar__info-list">
+                     <li class="sidebar__item">
+                        <h3 class="sidebar__info-title">Бесплатная доставка</h3>
+                        <p class="sidebar__info-text">При заказе от 150$</p>
+                     </li>
+                     <li class="sidebar__item">
+                        <h3 class="sidebar__info-title">Возврат товара</h3>
+                        <p class="sidebar__info-text">В течение 14 дней</p>
+                     </li>
+                     <li class="sidebar__item">
+                        <h3 class="sidebar__info-title">Безопасная оплата</h3>
+                        <p class="sidebar__info-text">100% защита данных</p>
+                     </li>
+                  </ul>
+               </div>
+
+            </dialog>
+
+         </div>
+
+      </div>
+
+   </header>
+
+
+
+   <main class="main">
+
+      <section class="hero">
+
+         <img class="hero__img" src="assets/images/hero-image.webp" alt="Девушка с телефоном" width="1954" height="805">
+
+         <div class="hero__content">
+            <h1 class="hero__title">
+               Стиль, технологии и аксессуары
+            </h1>
+            <p class="hero__subtitle">в одном магазине</p>
+            <a href="#products" class="hero__btn">Перейти к покупкам</a>
+         </div>
+
+      </section>
+
+
+      <section class="products" id="products">
+         <div class="container">
+
+            <div class="products__nav">
+               <button class="products__tab" type="button" aria-pressed="true">Популярные товары</button>
+               <button class="products__tab" type="button" aria-pressed="false">Новинки</button>
+            </div>
+
+            <ul class="products__list">
+               <!-- <li class="product">
+                  <img class="product__img" src="" alt="">
+                  <h2 class="product__title"></h2>
+                  <p class="product__price"></p>
+                  <button class="product__btn" type="button"></button>
+               </li> -->
+            </ul>
+
+         </div>
+      </section>
+
+   </main>
+
+
+   <footer class="footer">
+      <div class="container">
+
+         <div class="footer__inner">
+
+            <nav class="footer__nav" aria-label="Информационные разделы">
+               <ul class="footer__nav-list">
+                  <li class="footer__nav-item">
+                     <a href="#" class="footer__nav-link">Контакты</a>
+                  </li>
+                  <li class="footer__nav-item">
+                     <a href="#" class="footer__nav-link">Доставка</a>
+                  </li>
+                  <li class="footer__nav-item">
+                     <a href="#" class="footer__nav-link">Возврат</a>
+                  </li>
+                  <li class="footer__nav-item">
+                     <a href="#" class="footer__nav-link">Условия</a>
+                  </li>
+                  <li class="footer__nav-item">
+                     <a href="#" class="footer__nav-link">Конфиденциальность</a>
+                  </li>
+               </ul>
+            </nav>
+
+            <p class="footer__copyright">© 2026 Mini Shop</p>
+
+         </div>
+
+      </div>
+   </footer>
+
+
+
+   <script src="js/main.js"></script>
+
+</body>
+
+</html>

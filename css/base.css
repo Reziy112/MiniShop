@@ -1,0 +1,30 @@
+/* Глобальные переменные */
+
+:root {
+   --font-primary: 'Roboto', sans-serif;
+   --font-heading: 'Playfair Display', serif;
+
+
+   /* Основной цвет текста — почти чёрный */
+   --color-text: #111111;
+
+   /* Основной акцентный цвет — приглушённый оливково-зелёный */
+   --color-primary: #78836F;
+
+   /* Цвет поверхностей — белый (карточки, шапка и другие блоки) */
+   --color-surface: #FFFFFF;
+
+   /* Основной фон страницы */
+   --color-background: #F4F0E9;
+
+   /* Цвет границ и разделителей */
+   --color-border: #D5D0C6;
+}
+
+
+/* Базовые настройки */
+body {
+   font-family: var(--font-primary);
+   color: var(--color-text);
+   font-size: 1rem;
+}
