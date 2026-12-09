@@ -30,8 +30,26 @@
 
             <a href="/" class="logo header__logo">Mini Shop</a>
 
+            <!-- ========== Header menu ========== -->
+            <nav class="header__nav" aria-label="Основная навигация">
+
+               <ul class="header__nav-list">
+
+                  <li class="header__nav-item">
+                     <a href="#" class="header__nav-link">Одежда</a>
+                  </li>
+                  <li class="header__nav-item">
+                     <a href="#" class="header__nav-link">Электроника и гаджеты</a>
+                  </li>
+                  <li class="header__nav-item">
+                     <a href="#" class="header__nav-link">Ювелирные изделия</a>
+                  </li>
+               </ul>
+
+            </nav>
+
             <!-- ========== Sidebar ========== -->
-            <!-- <dialog class="sidebar" id="sidebar" aria-labelledby="sidebar-title">
+            <dialog class="sidebar" id="sidebar" aria-labelledby="sidebar-title">
 
                <h2 class="sidebar__logo" id="sidebar-title">Mini Shop</h2>
                <button class="sidebar__close-btn" type="button" aria-label="Закрыть меню"></button>
@@ -79,28 +97,28 @@
                      </li>
                   </ul>
                </nav>
-            </dialog> -->
+            </dialog>
 
 
             <!-- ========== Блок Action ========== -->
             <div class="header__actions">
                <button class="header__search-btn" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="search-form">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
-                     <circle cx="10.8" cy="10.8" r="7.2" stroke="#222222" stroke-width="1.7" />
-                     <path d="M16.1 16.1 21 21" stroke="#222222" stroke-width="1.7" stroke-linecap="round" />
+                     <circle cx="10.8" cy="10.8" r="7.2" stroke="currentColor" stroke-width="1.7" />
+                     <path d="M16.1 16.1 21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
                   </svg>
                </button>
 
                <button class="header__profile-btn" type="button" aria-label="Открыть профиль">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
-                     <circle cx="12" cy="6.8" r="4.1" stroke="#222222" stroke-width="1.7" />
-                     <path d="M3.8 20v-1.4c0-3.6 3.7-6.3 8.2-6.3s8.2 2.7 8.2 6.3V20H3.8Z" stroke="#222222" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                     <circle cx="12" cy="6.8" r="4.1" stroke="currentColor" stroke-width="1.7" />
+                     <path d="M3.8 20v-1.4c0-3.6 3.7-6.3 8.2-6.3s8.2 2.7 8.2 6.3V20H3.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                </button>
 
                <button class="header__basket-btn" type="button" aria-label="Открыть корзину" aria-expanded="false" aria-controls="basket">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 26" width="31" height="26" fill="none">
-                     <g stroke="#222222" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                     <g stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3.5 4.5h2.1c.8 0 1.4.5 1.6 1.3l2.2 12.1h13.2c.9 0 1.6-.5 1.9-1.4l2.1-7.1H7.8" />
                         <path d="M9.1 12.2h15.8" />
                         <path d="M9.4 18.1l-.5 2.2c-.2.8.4 1.4 1.2 1.4h13.1" />
@@ -256,7 +274,7 @@
                Стиль, технологии и аксессуары
             </h1>
             <p class="hero__subtitle">в одном магазине</p>
-            <a href="#products" class="hero__btn">Перейти к покупкам</a>
+            <a class="hero__btn" href="#products">Перейти к покупкам</a>
          </div>
 
       </section>

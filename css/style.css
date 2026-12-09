@@ -1,12 +1,26 @@
 .container {
-   width: min(100% - 2rem, 1200px);
+   /* Динамическая ширина с боковыми отступами от 1rem до 3rem.
+      Максимальная ширина контейнера ограничена 1600px. */
+   width: min(100% - clamp(1rem, 4vw, 3rem), 1600px);
    margin-inline: auto;
 }
 
+
+
 /* Header */
 
+.header {
+   padding-block: 1rem;
+}
+
+@media (min-width: 768px) {
+   .header {
+      padding-block: 2rem;
+   }
+}
+
 .header__shipping-notice {
-   font-size: 0.65rem;
+   font-size: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
    font-weight: 500;
    text-align: center;
    text-transform: uppercase;
@@ -15,24 +29,34 @@
 }
 
 .header__inner {
-   display: flex;
+   display: grid;
+   grid-template-columns: auto minmax(0, 1fr) auto;
    align-items: center;
-   padding-block: 0.5rem;
 }
 
 .header__menu-btn {
-   width: 18px;
+   width: 44px;
+   height: 44px;
    display: flex;
    flex-direction: column;
+   align-items: center;
+   justify-content: center;
    gap: 4px;
-   margin-top: 4px;
-   margin-inline-end: 1.25rem;
+   margin-block-start: 4px;
 }
 
 .header__menu-btn span {
+   width: 18px;
    height: 2px;
    background-color: #000;
 }
+
+@media (min-width: 768px) {
+   .header__menu-btn {
+      display: none;
+   }
+}
+
 
 .header__logo {
    font-family: var(--font-heading);
@@ -40,9 +64,97 @@
    text-transform: uppercase;
 }
 
-.header__actions {
-   margin-inline-start: auto;
+
+.header__nav {
+   display: none;
 }
+
+@media (min-width: 768px) {
+   .header__nav {
+      display: block;
+      justify-self: center;
+   }
+}
+
+
+.header__nav-list {
+   display: flex;
+}
+
+.header__nav-item {
+   padding-inline: 8px;
+   border-inline-end: 1px solid;
+}
+
+@media (min-width: 800px) {
+   .header__nav-item {
+      padding-inline: 20px;
+   }
+}
+
+
+.header__nav-item:last-child {
+   border-inline-end: 0;
+}
+
+.header__nav-link {
+   display: inline-block;
+   font-size: clamp(0.85rem, 0.75rem + 0.21vw, 1rem);
+   font-weight: 600;
+   text-transform: uppercase;
+
+   background-image: linear-gradient(to right, #77836f, #b5bcb2);
+   /* Параметры градиента */
+   background-repeat: no-repeat;
+   /* Фон не повторяется */
+   background-size: 0 2px;
+   /* Линия будет шириной 0px и высотой 2px */
+   background-position: left bottom;
+   /* Положение в левом нижнем углу */
+   padding-block-end: 3px;
+   /* Расстояние от текста до линии */
+   text-decoration: none;
+   /* Убираем подчёркивание */
+   transition: background-size 0.3s ease;
+   /* Время перехода для background-size */
+}
+
+@media (hover: hover) {
+   .header__nav-link:hover {
+      background-size: 100% 2px;
+      /* Линия занимает всю ширину */
+   }
+}
+
+/* Отключение анимции для ссылок при наведении */
+/* @media (prefers-reduced-motion: reduce) {
+   .header__nav-link {
+      transition: none;
+   }
+} */
+
+
+.header__actions {
+   display: flex;
+   gap: 8px;
+   justify-self: end;
+}
+
+@media (min-width: 440px) {
+   .header__actions {
+      gap: 20px;
+   }
+}
+
+@media (hover: hover) {
+
+   .header__search-btn:hover,
+   .header__profile-btn:hover,
+   .header__basket-btn:hover {
+      color: var(--color-primary);
+   }
+}
+
 
 .header__basket-btn {
    position: relative;
@@ -56,12 +168,14 @@
    place-items: center;
    min-width: 16px;
    min-height: 16px;
-   padding-inline: 4px;
-   border-radius: 999px;
-   background-color: var(--color-primary);
-   color: white;
    font-size: 0.75rem;
    font-weight: 600;
+   /* Используем цифры одинаковой ширины для стабильного отображения счётчика */
+   font-variant-numeric: tabular-nums;
+   color: white;
+   background-color: var(--color-primary);
+   padding-inline: 4px;
+   border-radius: 999px;
 }
 
 
@@ -70,4 +184,44 @@
 
 .hero {
    background-color: var(--color-background);
+}
+
+.hero__content {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   max-width: clamp(13.75rem, 10.25rem + 17.5vw, 31.25rem);
+   padding-block: 0.3rem 0.8rem;
+   margin-inline: auto;
+   text-align: center;
+}
+
+.hero__title {
+   font-family: var(--font-heading);
+   font-size: clamp(1.4rem, 1.03rem + 1.85vw, 3.25rem);
+   font-weight: 500;
+}
+
+.hero__subtitle {
+   font-family: var(--font-heading);
+   font-size: 1.1rem;
+   font-style: italic;
+   font-weight: 400;
+   margin-block-end: 1rem;
+}
+
+.hero__btn {
+   display: inline-block;
+   font-size: 0.8rem;
+   font-weight: 500;
+   padding-block: 0.3rem;
+   padding-inline: 1.87rem;
+   border: 1px solid #000;
+}
+
+@media (hover: hover) {
+   .hero__btn:hover {
+      color: var(--color-surface);
+      background-color: var(--color-primary);
+   }
 }
